@@ -1,0 +1,30 @@
+# Segredos
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Dados e modelos (volumes)
+models/*
+!models/.gitkeep
+storage/*
+!storage/.gitkeep
+training/checkpoints/*
+!training/checkpoints/.gitkeep
+training/adapters/*
+!training/adapters/.gitkeep
+training/evaluations/results/
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

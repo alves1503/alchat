@@ -1,0 +1,12 @@
+# Teste de fumaça em CPU: 3 passos, só para validar o pipeline (~1 min no Ryzen 7 5700U).
+base_model: Qwen/Qwen3-0.6B
+learning_rate: 0.0002
+batch_size: 1
+gradient_accumulation_steps: 4
+epochs: 1
+max_steps: 3
+max_seq_length: 256
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.05
+seed: 42

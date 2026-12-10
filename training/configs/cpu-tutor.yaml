@@ -1,0 +1,15 @@
+# Configuração do experimento "tutor-resumo-r16-4ep" (executado em CPU: 24 passos, ~12 min).
+# Resultado real: a loss de validação foi mínima na época 2 e subiu depois (overfitting com 24 exemplos).
+# Para repetir com menos overfitting, experimente epochs: 2.
+base_model: Qwen/Qwen3-0.6B
+learning_rate: 0.0003
+batch_size: 1
+gradient_accumulation_steps: 4
+epochs: 4
+max_seq_length: 256
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+warmup_ratio: 0.1
+lr_scheduler: cosine
+seed: 42

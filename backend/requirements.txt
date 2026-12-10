@@ -1,0 +1,39 @@
+# ALCHAT backend — dependências fixadas (pinned) para reprodutibilidade.
+# O PyTorch é instalado separadamente no Dockerfile a partir do índice CPU
+# (https://download.pytorch.org/whl/cpu) para evitar baixar ~2 GB de bibliotecas CUDA.
+
+# --- API ---
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+pydantic==2.11.5
+pydantic-settings==2.9.1
+python-multipart==0.0.20
+httpx==0.28.1
+
+# --- Persistência ---
+SQLAlchemy==2.0.41
+alembic==1.16.1
+PyMySQL==1.1.1
+cryptography==45.0.3   # exigido pelo PyMySQL para o plugin caching_sha2_password do MySQL 8
+
+# --- Filas / cache ---
+redis==6.2.0
+rq==2.3.3
+
+# --- Vetores / RAG ---
+qdrant-client==1.14.2
+pypdf==5.6.0
+
+# --- IA (inferência, treino, avaliação) ---
+# Qwen3 exige transformers >= 4.51.0 (arquitetura "qwen3" foi adicionada nessa versão).
+transformers==4.52.4
+accelerate==1.7.0
+peft==0.15.2
+trl==0.18.2
+datasets==3.6.0
+sentence-transformers==4.1.0
+safetensors==0.5.3
+
+# --- Observabilidade / utilitários ---
+psutil==7.0.0
+PyYAML==6.0.2

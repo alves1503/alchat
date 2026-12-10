@@ -1,0 +1,165 @@
+# ALCHAT — Docker Compose
+#
+#   docker compose up -d --build                 # stack padrão (provedor Transformers)
+#   docker compose --profile ollama up -d        # + Ollama (imagem grande, ~4 GB)
+#   docker compose down                          # para (volumes preservados)
+#
+# Apenas frontend e backend publicam portas, e somente em 127.0.0.1.
+
+name: alchat
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: alchat-backend:latest
+  env_file: .env
+  environment:
+    DATABASE_URL: mysql+pymysql://${MYSQL_USER}:${MYSQL_PASSWORD}@mysql:3306/${MYSQL_DATABASE}?charset=utf8mb4
+    REDIS_URL: redis://redis:6379/0
+    QDRANT_URL: http://qdrant:6333
+    OLLAMA_URL: http://ollama:11434
+    MODELS_DIR: /models
+    STORAGE_DIR: /storage
+    TRAINING_DIR: /training
+  volumes:
+    # Pesos originais (cache HF) num volume nomeado: ler 1,5 GB via bind mount do Windows levou 118 s;
+    # no volume (ext4 dentro da VM do Docker) leva ~10 s. Os pesos nunca são modificados.
+    - models_data:/models
+    - ./storage:/storage          # uploads e snapshots de datasets
+    - ./training/adapters:/training/adapters
+    - ./training/checkpoints:/training/checkpoints
+  networks: [alchat]
+  depends_on:
+    mysql: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    qdrant: { condition: service_started }
+  restart: unless-stopped
+
+services:
+  backend:
+    <<: *backend
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --timeout-graceful-shutdown 5"
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/system/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          memory: ${BACKEND_MEMORY_LIMIT:-4g}
+
+  worker:
+    <<: *backend
+    command: python -m app.workers.worker
+    depends_on:
+      mysql: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      qdrant: { condition: service_started }
+      backend: { condition: service_healthy }   # garante migrações aplicadas
+    deploy:
+      resources:
+        limits:
+          memory: ${WORKER_MEMORY_LIMIT:-5g}
+
+  frontend:
+    build:
+      context: ./frontend
+    image: alchat-frontend:latest
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend: { condition: service_healthy }
+    networks: [alchat]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  mysql:
+    image: mysql:8.4
+    env_file: .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./infrastructure/mysql/alchat.cnf:/etc/mysql/conf.d/alchat.cnf:ro
+    networks: [alchat]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis_data:/data
+    networks: [alchat]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.14.1
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks: [alchat]
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    healthcheck:
+      # A imagem do Qdrant não traz curl/wget; usa bash + /dev/tcp.
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.9.6
+    profiles: ["ollama"]
+    volumes:
+      - ollama_data:/root/.ollama
+    networks: [alchat]
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+  alchat:
+    driver: bridge
+
+volumes:
+  models_data:
+  mysql_data:
+  redis_data:
+  qdrant_data:
+  ollama_data:

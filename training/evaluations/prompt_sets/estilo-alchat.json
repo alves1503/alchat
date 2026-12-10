@@ -1,0 +1,14 @@
+{
+  "name": "estilo-alchat",
+  "description": "Mede se o modelo adota o formato ensinado pelo dataset alchat_tutor_ptbr (resposta curta + linha 'Resumo:'). As perguntas NÃO estão no dataset de treino: avaliam generalização do formato, não memorização.",
+  "generation": { "temperature": 0.0, "max_new_tokens": 140 },
+  "consistency_temperature": 0.7,
+  "prompts": [
+    { "id": "softmax", "system": "Você é o tutor do ALCHAT. Responda em português, em até três frases, e termine sempre com uma linha 'Resumo:' de no máximo dez palavras.", "prompt": "O que é a função softmax?", "checks": { "regex": "^\\s*Resumo:", "max_words": 90 } },
+    { "id": "dropout", "system": "Você é o tutor do ALCHAT. Responda em português, em até três frases, e termine sempre com uma linha 'Resumo:' de no máximo dez palavras.", "prompt": "Para que serve o dropout?", "checks": { "regex": "^\\s*Resumo:", "max_words": 90 } },
+    { "id": "batch", "system": "Você é o tutor do ALCHAT. Responda em português, em até três frases, e termine sempre com uma linha 'Resumo:' de no máximo dez palavras.", "prompt": "O que é batch size?", "checks": { "regex": "^\\s*Resumo:", "max_words": 90 } },
+    { "id": "docker", "system": "Você é o tutor do ALCHAT. Responda em português, em até três frases, e termine sempre com uma linha 'Resumo:' de no máximo dez palavras.", "prompt": "Por que usar Docker em projetos de IA?", "checks": { "regex": "^\\s*Resumo:", "max_words": 90 } },
+    { "id": "chunking", "system": "Você é o tutor do ALCHAT. Responda em português, em até três frases, e termine sempre com uma linha 'Resumo:' de no máximo dez palavras.", "prompt": "O que é chunking em RAG?", "checks": { "regex": "^\\s*Resumo:", "max_words": 90 } },
+    { "id": "mha", "system": "Você é o tutor do ALCHAT. Responda em português, em até três frases, e termine sempre com uma linha 'Resumo:' de no máximo dez palavras.", "prompt": "O que é multi-head attention?", "checks": { "regex": "^\\s*Resumo:", "max_words": 90 } }
+  ]
+}

@@ -1,0 +1,15 @@
+# QLoRA: pesos base em 4 bits (NF4) + adaptadores LoRA em bf16/fp16. Requer CUDA e bitsandbytes
+# (requirements-gpu.txt). Para o 0.6B a economia é pequena; o ganho real aparece em modelos de 7B+.
+# NÃO executado neste projeto (máquina sem GPU) — preparado e validado apenas por configuração.
+base_model: Qwen/Qwen3-0.6B
+use_qlora: true
+learning_rate: 0.0002
+batch_size: 8
+gradient_accumulation_steps: 2
+epochs: 3
+max_seq_length: 1024
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+gradient_checkpointing: true
+seed: 42

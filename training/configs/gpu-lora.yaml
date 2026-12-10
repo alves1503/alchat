@@ -1,0 +1,14 @@
+# GPU NVIDIA (ex.: T4 16 GB, L4, A10). bf16/fp16 é escolhido automaticamente pelo trainer.
+base_model: Qwen/Qwen3-0.6B
+learning_rate: 0.0002
+batch_size: 8
+gradient_accumulation_steps: 2
+epochs: 3
+max_seq_length: 1024
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+warmup_ratio: 0.05
+lr_scheduler: cosine
+gradient_checkpointing: false
+seed: 42

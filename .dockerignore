@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+.git
+.env
+models/
+storage/
+training/checkpoints/
+training/adapters/
+training/datasets/
+docs/
+frontend/
