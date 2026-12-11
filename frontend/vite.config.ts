@@ -16,6 +16,8 @@ export default defineConfig({
         manualChunks: {
           react: ["react", "react-dom", "react-router-dom", "@tanstack/react-query"],
           markdown: ["react-markdown", "remark-gfm", "rehype-highlight"],
+          // Só é baixado quando o robô da tela inicial aparece (import dinâmico no ChatPage).
+          three: ["three"],
         },
       },
     },

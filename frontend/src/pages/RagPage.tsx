@@ -36,7 +36,7 @@ export function RagPage() {
   const search = useMutation({ mutationFn: () => api.post<Source[]>("/rag/search", { query, top_k: topK, score_threshold: threshold }) });
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-6">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
         title="Documentos (RAG)"
         description="Documentos viram trechos, os trechos viram vetores (embeddings) no Qdrant, e o chat busca os mais parecidos com a pergunta para colocar no prompt. O modelo não é alterado — para isso existe o treino."

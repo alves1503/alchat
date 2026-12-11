@@ -353,7 +353,7 @@ export function TrainingPage() {
     refetchInterval: (q) => (q.state.data?.some((j) => ACTIVE.includes(j.status)) ? 4000 : 20000),
   });
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
         title="Treino e experimentos"
         description="Supervised Fine-Tuning com LoRA. Cada treino é um experimento registrado: dataset versionado, hiperparâmetros, hardware, métricas e adaptador gerado."

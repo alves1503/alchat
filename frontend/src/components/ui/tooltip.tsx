@@ -8,7 +8,7 @@ export function Tooltip({ content, children }: { content: React.ReactNode; child
     <TooltipPrimitive.Root delayDuration={300}>
       <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
       <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Content sideOffset={6} className="z-50 max-w-xs rounded-md bg-text px-2.5 py-1.5 text-xs leading-snug text-bg shadow-md">
+        <TooltipPrimitive.Content sideOffset={6} className="anim-pop z-50 max-w-xs rounded-md bg-text px-2.5 py-1.5 text-xs leading-snug text-bg shadow-md">
           {content}
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>

@@ -383,7 +383,7 @@ export function DatasetsPage() {
   const selected = data?.find((d) => d.id === datasetId);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
         title="Datasets"
         description='Exemplos de conversa no formato {"messages": [...]} para Supervised Fine-Tuning. Edite o rascunho à vontade; treinos usam versões congeladas.'

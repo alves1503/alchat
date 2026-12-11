@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { LineChart } from "@/components/charts/LineChart";
-import { ErrorBanner, Note, PageHeader, Panel, Stat, StatusBadge } from "@/components/common";
+import { ErrorBanner, Note, PageHeader, Panel, Stat, StatGrid, StatusBadge } from "@/components/common";
 import { formatBytes, formatDate, formatDuration, formatMs, formatNumber } from "@/lib/utils";
 import { api, errorMessage } from "@/services/api";
 import type { Health, Metrics } from "@/types/api";
@@ -26,7 +26,7 @@ export function DashboardPage() {
   const totalPoints = history.flatMap((r, i) => (r.latency_ms != null ? [{ x: i + 1, y: r.latency_ms / 1000 }] : []));
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
         title="Painel"
         description="Medições reais desta máquina e deste processo. O que não é possível medir aparece como indisponível, com o motivo."
@@ -35,7 +35,7 @@ export function DashboardPage() {
 
       {m ? (
         <>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <StatGrid className="grid-cols-2 md:grid-cols-4">
             <Stat label="Modelo carregado" value={m.model.model_key ?? "nenhum"} hint={m.model.status} />
             <Stat label="Pesos em memória" value={formatBytes(m.model.info?.memory_bytes)} hint={m.model.info ? String(m.model.info.details.dtype ?? "") : undefined} />
             <Stat label="RAM disponível" value={formatBytes(m.system.ram_available_bytes)} hint={`de ${formatBytes(m.system.ram_total_bytes)} (${m.system.scope})`} />
@@ -44,7 +44,7 @@ export function DashboardPage() {
             <Stat label="Tokens/s (média)" value={formatNumber(m.inference.avg_tokens_per_second, 2)} />
             <Stat label="1º token (média)" value={formatMs(m.inference.avg_ttft_ms)} />
             <Stat label="Backend no ar há" value={formatDuration(m.uptime_s)} hint={`RSS ${formatBytes(m.system.backend_rss_bytes)}`} />
-          </div>
+          </StatGrid>
 
           <div className="grid gap-4 lg:grid-cols-2">
             <Panel title="Velocidade de geração por resposta">

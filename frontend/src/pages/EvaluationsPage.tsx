@@ -267,7 +267,7 @@ export function EvaluationsPage() {
     refetchInterval: (q) => (q.state.data?.some((e) => ["queued", "running"].includes(e.status)) ? 5000 : 30000),
   });
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-6">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
         title="Avaliação"
         description="Compare o modelo original com o ajustado nas mesmas perguntas. A loss do treino sozinha não diz se o modelo ficou melhor."

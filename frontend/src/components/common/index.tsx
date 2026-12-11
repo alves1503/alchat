@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils";
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: React.ReactNode }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
-      <div className="min-w-0">
-        <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
-        {description ? <p className="mt-1 max-w-[70ch] text-sm text-muted">{description}</p> : null}
+    <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-line pb-5">
+      <div className="min-w-0 flex-1 basis-80">
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        {description ? <p className="mt-1.5 max-w-[68ch] text-sm leading-relaxed text-muted">{description}</p> : null}
       </div>
-      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2 pt-0.5">{actions}</div> : null}
     </header>
   );
 }
@@ -38,7 +38,7 @@ export function Note({ children, className }: { children: React.ReactNode; class
 export function EmptyState({ icon, title, children }: { icon: React.ReactNode; title: string; children?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line-strong px-6 py-12 text-center">
-      <div className="text-muted [&_svg]:size-6">{icon}</div>
+      <div className="mb-1 grid size-11 place-items-center rounded-full bg-surface-2 text-muted [&_svg]:size-5">{icon}</div>
       <p className="font-medium">{title}</p>
       {children ? <div className="max-w-md text-sm text-muted">{children}</div> : null}
     </div>
@@ -89,26 +89,31 @@ export function FieldLabel({ htmlFor, label, help, value }: { htmlFor?: string; 
   );
 }
 
-export function Stat({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
+export function Stat({ label, value, hint, className }: { label: string; value: React.ReactNode; hint?: string; className?: string }) {
   return (
-    <div className="min-w-0">
-      <div className="text-xs text-muted">{label}</div>
-      <div className="mt-0.5 truncate text-lg font-semibold tabular-nums">{value}</div>
-      {hint ? <div className="text-xs text-muted">{hint}</div> : null}
+    <div className={cn("min-w-0", className)}>
+      <div className="truncate text-xs text-muted">{label}</div>
+      <div className="mt-1 truncate text-lg font-semibold leading-tight tabular-nums">{value}</div>
+      {hint ? <div className="mt-0.5 truncate text-xs text-muted" title={hint}>{hint}</div> : null}
     </div>
   );
+}
+
+/** Grade de leituras com divisórias finas, como o visor de um instrumento. */
+export function StatGrid({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn("grid gap-px overflow-hidden rounded-xl border border-line bg-line [&>*]:bg-surface [&>*]:px-4 [&>*]:py-3.5", className)}>{children}</div>;
 }
 
 export function Panel({ title, actions, children, className }: { title?: string; actions?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
     <section className={cn("rounded-xl border border-line bg-surface", className)}>
       {title ? (
-        <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+        <div className="flex min-h-11 items-center justify-between gap-2 border-b border-line px-4 py-2">
           <h2 className="text-sm font-semibold">{title}</h2>
           {actions}
         </div>
       ) : null}
-      <div className="p-4">{children}</div>
+      <div className="p-4 sm:p-5">{children}</div>
     </section>
   );
 }

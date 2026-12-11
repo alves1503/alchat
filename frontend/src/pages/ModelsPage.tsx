@@ -54,7 +54,7 @@ export function ModelsPage() {
   const details = (info?.details ?? {}) as Record<string, unknown>;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-6">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <PageHeader
         title="Modelos"
         description="Apenas um modelo fica carregado por vez para caber na RAM. Os pesos originais nunca são alterados: adaptadores LoRA são aplicados só em memória."
